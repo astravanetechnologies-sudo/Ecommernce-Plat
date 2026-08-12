@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from "next/server"
 import { prisma } from "@/lib/prisma"
 import { requireAdmin } from "@/lib/middleware/auth"
 
+export const dynamic = 'force-dynamic'
+
 // GET all products with owner information (admin only)
 export async function GET(req: NextRequest) {
     return requireAdmin(req, async (request, context) => {
